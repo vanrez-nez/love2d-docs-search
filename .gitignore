@@ -1,0 +1,14 @@
+.DS_Store
+
+# Local raw snapshots and browser/scrape state.
+data/
+wiki-snapshot/
+
+# Intermediate generated databases and reports.
+tmp/
+
+# Public distribution artifacts: keep only the final merged DB outputs.
+dist/*
+!dist/
+!dist/love-api-merged-db.json
+!dist/love-api-merged-records.jsonl
