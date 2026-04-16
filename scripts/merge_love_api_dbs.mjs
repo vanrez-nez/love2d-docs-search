@@ -168,7 +168,7 @@ function parseArgs(args) {
     out: "dist/love-api-merged-db.json",
     jsonl: "dist/love-api-merged-records.jsonl",
     report: "tmp/love-api-merged-report.json",
-    dumpVersion: "dist/dump_version",
+    dumpVersion: "dist/dump_version.json",
   };
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
@@ -179,7 +179,7 @@ function parseArgs(args) {
     else if (arg === "--report") out.report = args[++i];
     else if (arg === "--dump-version") out.dumpVersion = args[++i];
     else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: node scripts/merge_love_api_dbs.mjs [--love-api tmp/love-api-db.json] [--wiki tmp/love-wiki-api-db.json] [--out dist/love-api-merged-db.json] [--jsonl dist/love-api-merged-records.jsonl] [--report tmp/love-api-merged-report.json] [--dump-version dist/dump_version]");
+      console.log("Usage: node scripts/merge_love_api_dbs.mjs [--love-api tmp/love-api-db.json] [--wiki tmp/love-wiki-api-db.json] [--out dist/love-api-merged-db.json] [--jsonl dist/love-api-merged-records.jsonl] [--report tmp/love-api-merged-report.json] [--dump-version dist/dump_version.json]");
       process.exit(0);
     }
   }

@@ -27,6 +27,17 @@ Only the final merged JSON and JSONL files belong in `dist/`.
 
 ## Build
 
+Run the full JSON generation pipeline:
+
+```sh
+sh scripts/build_all.sh
+```
+
+This builds both source databases into `tmp/`, then writes the final merged
+artifacts and version dump into `dist/`.
+
+Individual steps are also available when debugging a specific source.
+
 Build the structured `love-api` source database into `tmp/`:
 
 ```sh
