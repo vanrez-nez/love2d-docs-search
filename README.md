@@ -49,12 +49,12 @@ Final outputs:
 
 - `dist/love-api-merged-db.json`
 - `dist/love-api-merged-records.jsonl`
-- `dist/dump_version`
+- `dist/dump_version.json`
 
 Intermediate outputs and reports are written under `tmp/`, including the
 source-specific databases and merge report.
 
-`dist/dump_version` is generated automatically after the final JSON and JSONL.
+`dist/dump_version.json` is generated automatically after the final JSON and JSONL.
 It is a small JSON metadata file containing the generation timestamp, source
 versions, output paths, and merge counts.
 

@@ -10,6 +10,6 @@ tmp/
 # Public distribution artifacts: keep only the final merged DB outputs.
 dist/*
 !dist/
-!dist/dump_version
+!dist/dump_version.json
 !dist/love-api-merged-db.json
 !dist/love-api-merged-records.jsonl
