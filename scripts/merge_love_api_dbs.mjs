@@ -149,14 +149,17 @@ const db = {
 mkdirSync(dirname(resolve(options.out)), { recursive: true });
 mkdirSync(dirname(resolve(options.jsonl)), { recursive: true });
 mkdirSync(dirname(resolve(options.report)), { recursive: true });
+mkdirSync(dirname(resolve(options.dumpVersion)), { recursive: true });
 writeFileSync(resolve(options.out), `${JSON.stringify(db)}\n`);
 writeFileSync(resolve(options.jsonl), `${records.map((record) => JSON.stringify(record)).join("\n")}\n`);
 writeFileSync(resolve(options.report), `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(resolve(options.dumpVersion), `${JSON.stringify(dumpVersion(db, report, options), null, 2)}\n`);
 
 console.error(`Wrote ${records.length} merged records`);
 console.error(`JSON: ${resolve(options.out)}`);
 console.error(`JSONL: ${resolve(options.jsonl)}`);
 console.error(`Report: ${resolve(options.report)}`);
+console.error(`Dump version: ${resolve(options.dumpVersion)}`);
 
 function parseArgs(args) {
   const out = {
@@ -165,6 +168,7 @@ function parseArgs(args) {
     out: "dist/love-api-merged-db.json",
     jsonl: "dist/love-api-merged-records.jsonl",
     report: "tmp/love-api-merged-report.json",
+    dumpVersion: "dist/dump_version",
   };
   for (let i = 0; i < args.length; i += 1) {
     const arg = args[i];
@@ -173,12 +177,44 @@ function parseArgs(args) {
     else if (arg === "--out") out.out = args[++i];
     else if (arg === "--jsonl") out.jsonl = args[++i];
     else if (arg === "--report") out.report = args[++i];
+    else if (arg === "--dump-version") out.dumpVersion = args[++i];
     else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: node scripts/merge_love_api_dbs.mjs [--love-api tmp/love-api-db.json] [--wiki tmp/love-wiki-api-db.json] [--out dist/love-api-merged-db.json] [--jsonl dist/love-api-merged-records.jsonl] [--report tmp/love-api-merged-report.json]");
+      console.log("Usage: node scripts/merge_love_api_dbs.mjs [--love-api tmp/love-api-db.json] [--wiki tmp/love-wiki-api-db.json] [--out dist/love-api-merged-db.json] [--jsonl dist/love-api-merged-records.jsonl] [--report tmp/love-api-merged-report.json] [--dump-version dist/dump_version]");
       process.exit(0);
     }
   }
   return out;
+}
+
+function dumpVersion(db, report, options) {
+  return {
+    schema: "love-docs-search.dump_version.v1",
+    generated_at: db.generated_at,
+    generated_unix_ms: Date.parse(db.generated_at),
+    generated_by: db.generated_by,
+    version: db.version,
+    outputs: {
+      json: options.out,
+      jsonl: options.jsonl,
+    },
+    inputs: {
+      love_api: options.loveApi,
+      wiki: options.wiki,
+    },
+    sources: db.sources,
+    counts: {
+      records: db.records.length,
+      by_kind: db.counts,
+      by_source_status: report.counts.by_source_status,
+      common: report.counts.common,
+      wiki_only: report.counts.wiki_only,
+      love_api_only: report.counts.love_api_only,
+      low_level_included: report.low_level.included,
+      low_level_skipped_missing_parent: report.low_level.skipped_missing_parent,
+      signature_count_differences: report.counts.signature_count_differences,
+      records_with_examples: report.counts.records_with_examples,
+    },
+  };
 }
 
 function mergeCommonRecord(wikiRecord, loveRecord) {
